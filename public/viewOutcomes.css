@@ -1,0 +1,260 @@
+/* Color Palette (consistent across all pages) */
+:root {
+    --dominos-red: #C8102E; /* Dominos Red */
+    --dominos-blue: #0A2F72; /* Dominos Blue */
+    --dominos-dark-blue: #072251; /* A darker shade of blue for contrast */
+    --dominos-light-grey: #f5f5f5; /* Light grey for backgrounds */
+    --dominos-white: #ffffff;
+    --dominos-black: #333333; /* For text */
+    --dominos-grey-text: #666666; /* Lighter grey for some text */
+    --outcome-accepted-green: #28a745; /* Green for accepted */
+    --outcome-declined-red: #dc3545; /* Red for declined */
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif; /* Modern, readable font */
+    margin: 0;
+    padding: 0;
+    background-color: var(--dominos-light-grey);
+    color: var(--dominos-black);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Main Heading Styles (OUTCOMES) */
+body > h1:first-of-type {
+    text-align: center;
+    color: var(--dominos-dark-blue);
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 4px solid var(--dominos-red);
+    display: inline-block;
+    animation: fadeInDown 1s ease-out;
+}
+
+/* Container for Accepted and Declined Sections */
+body > div:last-of-type { /* This targets the div containing #Accepted and #Declined */
+    display: flex;
+    flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+    gap: 40px; /* Space between Accepted and Declined sections */
+    width: 100%;
+    max-width: 1200px; /* Max width for the entire outcomes layout */
+    justify-content: center; /* Center content when there's extra space */
+    align-items: flex-start; /* Align sections to the top */
+}
+
+/* Individual Outcome Section (#Accepted, #Declined) */
+#Accepted, #Declined {
+    background-color: var(--dominos-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 550px; /* Max width for each section */
+    flex: 1; /* Allows it to grow and shrink in the flex container */
+    min-width: 300px; /* Ensures it doesn't get too small */
+    box-sizing: border-box;
+}
+
+/* Heading within each outcome section (e.g., "Accepted Offers") */
+#Accepted::before, #Declined::before {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 25px;
+    display: block;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#Accepted::before {
+    content: "Accepted Offers";
+    color: var(--outcome-accepted-green);
+    border-color: var(--outcome-accepted-green);
+}
+
+#Declined::before {
+    content: "Declined Offers";
+    color: var(--outcome-declined-red);
+    border-color: var(--outcome-declined-red);
+}
+
+/* Individual Offer Card within Accepted/Declined lists */
+#Accepted > div, #Declined > div {
+    background-color: var(--dominos-light-grey);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 15px; /* Space between offer cards */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-left: 6px solid; /* Dynamic accent border */
+}
+
+#Accepted > div {
+    border-color: var(--outcome-accepted-green); /* Green accent for accepted */
+}
+
+#Declined > div {
+    border-color: var(--outcome-declined-red); /* Red accent for declined */
+}
+
+#Accepted > div:hover, #Declined > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Styles for h1 elements within each offer card */
+#Accepted > div h1, #Declined > div h1 {
+    margin: 8px 0; /* Space between details */
+    padding: 0;
+    font-size: 1.1em;
+    color: var(--dominos-black); /* Default text color for all h1s */
+    text-align: left; /* Align text within cards */
+    border-bottom: none; /* No underlines for these h1s */
+    font-weight: normal;
+}
+
+/* Specific styling for clarity */
+#Accepted > div h1:nth-of-type(1), /* USER_FROM */
+#Declined > div h1:nth-of-type(1) {
+    font-size: 1.25em;
+    color: var(--dominos-dark-blue);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#Accepted > div h1:nth-of-type(2), /* USER_TO */
+#Declined > div h1:nth-of-type(2) {
+    font-size: 1.15em;
+    color: var(--dominos-blue);
+    margin-bottom: 10px;
+}
+
+#Accepted > div h1:nth-of-type(3), /* ITEM - NOW BLACK */
+#Declined > div h1:nth-of-type(3) {
+    color: var(--dominos-black); /* Changed from var(--dominos-red) to var(--dominos-black) */
+    font-weight: bold;
+}
+
+#Accepted > div h1:nth-of-type(4), /* QUANTITY */
+#Declined > div h1:nth-of-type(4) {
+    color: var(--dominos-grey-text);
+}
+
+#Accepted > div h1:nth-of-type(5), /* OUTCOME */
+#Declined > div h1:nth-of-type(5) {
+    margin-top: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1.3em;
+}
+
+#Accepted > div h1:nth-of-type(5) {
+    color: var(--outcome-accepted-green);
+}
+
+#Declined > div h1:nth-of-type(5) {
+    color: var(--outcome-declined-red);
+}
+
+/* Placeholder for empty sections */
+#Accepted:empty::after, #Declined:empty::after {
+    content: "No offers in this category yet.";
+    color: var(--dominos-grey-text);
+    text-align: center;
+    display: block;
+    margin-top: 50px;
+    font-style: italic;
+}
+
+
+/* Simple fade-in animation */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) { /* Adjust breakpoint for two columns to single column */
+    body > div:last-of-type {
+        flex-direction: column; /* Stack columns vertically */
+        align-items: center; /* Center stacked items */
+        gap: 30px; /* Space between sections when stacked */
+        max-width: 550px; /* Confine to single column width */
+    }
+
+    #Accepted, #Declined {
+        max-width: 100%; /* Allow them to take full width of wrapper */
+        min-width: unset;
+    }
+
+    body > h1:first-of-type {
+        font-size: 2.2em;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    #Accepted, #Declined {
+        padding: 25px 20px;
+    }
+
+    #Accepted::before, #Declined::before {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    #Accepted > div, #Declined > div {
+        padding: 12px 15px;
+    }
+
+    #Accepted > div h1, #Declined > div h1 {
+        font-size: 1em;
+    }
+
+    #Accepted > div h1:nth-of-type(5), /* OUTCOME */
+    #Declined > div h1:nth-of-type(5) {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 400px) {
+    body > h1:first-of-type {
+        font-size: 1.8em;
+        margin-bottom: 25px;
+    }
+
+    #Accepted::before, #Declined::before {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+}
+
+#logo {
+    display: flex;
+    position: absolute;
+    left: 2%;
+    top: 2%;
+    height: 120px;
+    width: 120px;
+}
+#logo:hover {
+    transform: scale(1.05);
+}

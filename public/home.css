@@ -1,0 +1,133 @@
+/* Color Palette (consistent across all pages) */
+:root {
+    --dominos-red: #C8102E; /* Dominos Red */
+    --dominos-blue: #0A2F72; /* Dominos Blue */
+    --dominos-dark-blue: #072251; /* A darker shade of blue for contrast */
+    --dominos-light-grey: #f5f5f5; /* Light grey for backgrounds */
+    --dominos-white: #ffffff;
+    --dominos-black: #333333; /* For text */
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif; /* Modern, readable font */
+    margin: 0;
+    padding: 0;
+    background-color: var(--dominos-light-grey);
+    color: var(--dominos-black);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center content vertically and horizontally */
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    padding: 20px; /* Add some overall padding */
+    box-sizing: border-box;
+}
+
+/* Welcome Message Display */
+#UserDisplay {
+    text-align: center;
+    color: var(--dominos-dark-blue);
+    padding: 20px 0;
+    margin-bottom: 40px; /* Space below the welcome message */
+    font-size: 3em; /* Larger font for prominence */
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 4px solid var(--dominos-red); /* Dominos red underline */
+    display: inline-block; /* To make border-bottom fit content */
+    animation: fadeInDown 1s ease-out; /* Same animation for consistency */
+}
+
+/* Button Container (if you want to group them) */
+.button-container {
+    display: flex;
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 20px; /* Space between buttons */
+    width: 100%;
+    max-width: 350px; /* Max width for button group */
+    margin-top: 30px;
+}
+
+/* Button Styles (reused from previous pages, slightly adjusted for prominence) */
+button {
+    background-color: var(--dominos-red);
+    color: var(--dominos-white);
+    padding: 18px 35px; /* Slightly larger padding */
+    border: none;
+    border-radius: 10px; /* Slightly more rounded corners */
+    font-size: 1.3em; /* Larger font size for buttons */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    text-transform: uppercase; /* Make button text uppercase */
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background-color: var(--dominos-dark-blue); /* Dark blue on hover */
+    transform: translateY(-3px); /* More pronounced lift */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Stronger shadow */
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Simple fade-in animation (reused) */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    #UserDisplay {
+        font-size: 2.2em;
+        margin-bottom: 30px;
+    }
+
+    button {
+        font-size: 1.1em;
+        padding: 15px 25px;
+    }
+
+    .button-container {
+        max-width: 90%;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    #UserDisplay {
+        font-size: 1.8em;
+        margin-bottom: 25px;
+    }
+
+    button {
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+}
+
+#logo {
+    display: flex;
+    position: absolute;
+    left: 2%;
+    top: 2%;
+    height: 120px;
+    width: 120px;
+}
+
+
+#logo:hover {
+    transform: scale(1.05);
+}

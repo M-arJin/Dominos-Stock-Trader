@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="createOffer.css">
+</head>
+<body>
+    <div id="main">
+        <a href="home.html"><img src="logo.png" id="logo"></a>
+        <div id="screen">
+        <h1>Create an Offer</h1>
+        <h1>Request To:</h1>
+        <input id="OfferTo">
+        <h1>Item of Interest</h1>
+        <input id="Item">
+        <h1>Quantity</h1>
+        <input id="Quantity">
+
+        <button id="AddItem">Add</button>
+        <button id="Submit">Submit Offer</button>
+        
+        </div>
+        <div id="Offer">
+
+        </div>
+    </div>
+</body>
+</html>
+
+
+<script>
+    let userEmail = ""
+    user()
+    
+    let cart = []
+    let offerDisplay = document.getElementById("Offer")
+    let SubmitButton = document.getElementById("Submit")
+    let emailRequested = document.getElementById("OfferTo")
+
+    async function user() {
+        let UserDetails = await fetch(`/userdetails`)
+        let username = await UserDetails.json()
+        userEmail = username
+    } 
+
+    let AddItemButton = document.getElementById("AddItem")
+
+    AddItemButton.addEventListener("click", function() {
+        AddItem()
+    })
+
+    SubmitButton.addEventListener("click", function() {
+        SubmitOffer()
+    })
+
+
+
+    function AddItem() {
+        item = document.getElementById("Item")
+        quantity = document.getElementById("Quantity")
+        let newItem = {}
+
+        //Retrieving the values the user has inserted for the offer
+        newItem.Item = item.value
+        newItem.QTY = quantity.value
+        //Adding said values to an object before adding that to an array
+        cart.push(newItem)
+        //Reseting the DOM
+        item.value = ""
+        quantity.value = ""
+        console.log(cart)
+
+
+        offerDisplay.innerHTML = ""
+        for (let i = 0; i < cart.length; i++) {
+            console.log(cart[i])
+            //Adding and displaying cart to a div in the DOM
+            let itemDiv = document.createElement("div")
+            let itemName = document.createElement("h1")
+            itemName.id = "itemName"
+            let itemQTY = document.createElement("h1")
+            let removeButton = document.createElement("button")
+            removeButton.innerHTML = "X"
+            itemName.innerHTML = "Item: "+cart[i].Item
+            itemQTY.innerHTML = "QTY: "+cart[i].QTY
+
+            itemDiv.appendChild(itemName)
+            itemDiv.appendChild(itemQTY)
+            itemDiv.appendChild(removeButton)
+            offerDisplay.appendChild(itemDiv)
+
+
+            removeButton.addEventListener("click", function() {
+                RemoveItem(this.parentNode)
+            })
+        }
+
+    }
+
+    //Allows the user to remove an item from the cart using the DOM
+    function RemoveItem(value) {
+        console.log(value)
+        let itemName = value.getElementsByTagName("h1")[0].innerHTML
+        console.log(itemName)
+        itemName = itemName.split(":")
+        currentItem = itemName[1].trim()
+        for (let i = 0; i < cart.length; i++) {
+            if (cart[i].Item == currentItem) {
+                cart.splice(i, 1)
+            }
+        }
+
+        value.remove()
+    }
+
+    //Submits the offer to the server side where it is stored into the database
+    async function SubmitOffer() {
+        for (let i = 0; i < cart.length; i++) {
+            let itemName = cart[i].Item
+            let itemQTY = cart[i].QTY
+            let requestEmail = emailRequested.value
+
+            let Offer = await fetch(`/SubmitOffer?information=${userEmail},${requestEmail},${itemName},${itemQTY}`)
+            let OfferResults = await Offer.json()
+            console.log(OfferResults)
+   
+        }
+    }
+
+</script>

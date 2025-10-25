@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="viewOffers.css">
+</head>
+<body>
+    <a href="home.html"><img src="logo.png" id="logo"></a>
+    <h1>VIEW OFFERS</h1>
+    <div id="Offers"></div>
+
+
+
+    
+</body>
+</html>
+
+
+<script>
+    
+    let Offers = document.getElementById("Offers")
+    
+    main()
+
+
+    async function main() {
+        let userEmail = await user()
+        //Retrieving all user offers
+        let tradeDetails = await fetch(`/requestOffers?info=${userEmail}`)
+        let results = await tradeDetails.json()
+        console.log(results)
+
+
+        for (let i = 0; i < results.length; i++) {
+            //Displaying all offers
+            let IDdisplay = document.createElement("h1")
+            IDdisplay.innerHTML = i
+            let offerDiv = document.createElement("div")
+            offerDiv.id = "offerDiv"
+            let OfferFrom = document.createElement("h1")
+            OfferFrom.id = "OfferFrom"
+            let OfferItem = document.createElement("h1")
+            OfferItem.id = "OfferItem"
+            let OfferQTY = document.createElement("h1")
+            OfferQTY.id = "OfferQTY"
+            OfferFrom.innerHTML = "From: "+results[i].USER_FROM
+            OfferItem.innerHTML = "Item: "+results[i].ITEM
+            OfferQTY.innerHTML = "QTY: "+results[i].QUANTITY
+
+            let buttonsDiv = document.createElement("div")
+            buttonsDiv.id = i
+
+            let AcceptButton = document.createElement("button")
+            AcceptButton.id = "AcceptButton"
+            AcceptButton.innerHTML = "Accept"
+            let DeclineButton = document.createElement("button")
+            DeclineButton.id = "DeclineButton"
+            DeclineButton.innerHTML = "Decline"
+
+            buttonsDiv.appendChild(AcceptButton)
+            buttonsDiv.appendChild(DeclineButton)
+            offerDiv.appendChild(IDdisplay)
+            offerDiv.appendChild(OfferFrom)
+            offerDiv.appendChild(OfferItem)
+            offerDiv.appendChild(OfferQTY)
+            offerDiv.appendChild(buttonsDiv)
+            Offers.appendChild(offerDiv)
+
+            AcceptButton.addEventListener("click", function() {
+                Outcome("Accept", this.parentNode.parentNode, results)
+            })
+            DeclineButton.addEventListener("click", function() {
+                Outcome("Decline", this.parentNode.parentNode, results)
+            })
+
+        }
+
+
+
+    }
+
+    //triggers when user accepts or declines an offer
+    async function Outcome(intake, div, items) {
+
+        console.log(div)
+        let ID = div.getElementsByTagName("h1")[0].innerHTML
+        ID = parseInt(ID)
+
+        let chosenOffer = items[ID]
+
+        let user_from = chosenOffer.USER_FROM
+        let user_to = chosenOffer.USER_TO
+        let item = chosenOffer.ITEM
+        let quantity = chosenOffer.QUANTITY
+        let outcomeChoice
+        if (intake == "Accept") {
+            outcomeChoice = "Accepted"
+        } else {
+            outcomeChoice = "Declined"
+        }
+
+        //Sending the outcome of the result to the server side so it can be stored within the database
+        let outcomeRequest = await fetch(`/Outcome?information=${user_from},${user_to},${item},${quantity},${outcomeChoice}`)
+        let results = await outcomeRequest.json()
+        console.log(results)
+
+
+        
+        div.remove()
+        Offers.innerHTML = ""
+        main()
+    }
+
+    
+    async function user() {
+        let UserDetails = await fetch(`/userdetails`)
+        let username = await UserDetails.json()
+        
+        console.log(username)
+        
+
+        return username
+    }
+    
+
+
+
+</script>

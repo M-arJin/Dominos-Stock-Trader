@@ -1,0 +1,328 @@
+/* Color Palette (consistent across all pages) */
+:root {
+    --dominos-red: #C8102E; /* Dominos Red */
+    --dominos-blue: #0A2F72; /* Dominos Blue */
+    --dominos-dark-blue: #072251; /* A darker shade of blue for contrast */
+    --dominos-light-grey: #f5f5f5; /* Light grey for backgrounds */
+    --dominos-white: #ffffff;
+    --dominos-black: #333333; /* For text */
+    --dominos-grey-text: #666666; /* Lighter grey for some text */
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif; /* Modern, readable font */
+    margin: 0;
+    padding: 0;
+    background-color: var(--dominos-light-grey);
+    color: var(--dominos-black);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px; /* More vertical padding for content */
+    box-sizing: border-box;
+}
+
+/* Updated: Main content wrapper now targets #main */
+#main {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: 30px; /* Space between the two columns */
+    width: 100%;
+    max-width: 1100px; /* Max width for the entire layout */
+    justify-content: center; /* Center content when there's extra space */
+    align-items: flex-start; /* Align items to the top */
+}
+
+/* Updated: Form Container now targets #screen */
+#screen {
+    background-color: var(--dominos-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px; /* Generous padding for the form */
+    width: 100%;
+    max-width: 500px; /* Max width for the form */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items within the form container */
+    flex: 1; /* Allows it to grow and shrink in the flex container */
+    min-width: 300px; /* Ensures it doesn't get too small */
+}
+
+/* Updated: Main Heading Styles (Create an Offer) now targets h1 within #screen */
+#screen h1:first-of-type {
+    text-align: center;
+    color: var(--dominos-dark-blue);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 4px solid var(--dominos-red);
+    display: inline-block;
+    animation: fadeInDown 1s ease-out;
+}
+
+/* Updated: Secondary Heading Styles (Request To:, Item of Interest, Quantity) now targets h1 within #screen */
+#screen h1 {
+    color: var(--dominos-blue);
+    font-size: 1.4em;
+    margin-top: 25px;
+    margin-bottom: 8px;
+    text-align: left; /* Align text to the left for labels */
+    width: 100%; /* Ensure it spans the width of the form elements */
+}
+
+
+/* Input Field Styles */
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid var(--dominos-blue);
+    border-radius: 8px;
+    font-size: 1.1em;
+    color: var(--dominos-black);
+    background-color: var(--dominos-white);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: var(--dominos-red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.2);
+}
+
+/* Updated: Button Styles (Add & Submit) now targets buttons within #screen */
+#screen button {
+    background-color: var(--dominos-red);
+    color: var(--dominos-white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 200px; /* Control individual button width */
+    box-sizing: border-box;
+    margin: 10px 0; /* Space between buttons if stacked */
+}
+
+/* Specific styling for the 'Add' button to differentiate slightly */
+#AddItem {
+    background-color: var(--dominos-blue); /* Use blue for Add button */
+    margin-bottom: 20px; /* More space before submit button */
+}
+
+#AddItem:hover {
+    background-color: var(--dominos-dark-blue);
+}
+
+
+#screen button:hover {
+    background-color: var(--dominos-dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#screen button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Offer Display Area */
+#Offer {
+    width: 100%;
+    max-width: 500px; /* Match form width */
+    background-color: var(--dominos-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    min-height: 200px; /* Ensure it's taller, potentially matching form height */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between displayed offer items */
+    flex: 1; /* Allows it to grow and shrink in the flex container */
+    min-width: 300px; /* Ensures it doesn't get too small */
+}
+
+/* Placeholder for empty offer cart */
+#Offer:empty::before {
+    content: "Your offer cart is empty. Add items!";
+    color: var(--dominos-grey-text);
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin-top: 20%; /* Roughly center vertically */
+    font-style: italic;
+}
+
+
+/* Individual Item in Offer Display */
+#Offer > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: var(--dominos-light-grey);
+    border-left: 5px solid var(--dominos-red); /* Accent for each item */
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#Offer > div h1 {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--dominos-black);
+    flex-grow: 1; /* Allow names to take space */
+}
+
+#itemName { /* Specific style for the item name within the display */
+    color: var(--dominos-dark-blue);
+    font-weight: bold;
+    margin-right: 15px; /* Space between item name and QTY */
+}
+
+
+/* Remove Button ('X') within item display */
+#Offer > div button {
+    background-color: var(--dominos-red);
+    color: var(--dominos-white);
+    border: none;
+    border-radius: 50%; /* Make it circular */
+    width: 30px;
+    height: 30px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    flex-shrink: 0; /* Prevent it from shrinking */
+    padding: 0; /* Remove default padding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#Offer > div button:hover {
+    background-color: var(--dominos-dark-blue);
+    transform: scale(1.1);
+}
+
+/* Simple fade-in animation (reused) */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) { /* Adjust breakpoint for two-column to single-column */
+    #main { /* Updated selector */
+        flex-direction: column; /* Stack columns vertically */
+        align-items: center; /* Center stacked items */
+        max-width: 500px; /* Confine to single column width */
+        gap: 30px; /* Space between form and cart when stacked */
+    }
+
+    #screen, #Offer { /* Updated selectors */
+        max-width: 100%; /* Allow them to take full width of wrapper */
+        min-width: unset; /* Remove min-width to allow shrinking on very small screens */
+    }
+}
+
+@media (max-width: 600px) {
+    #screen, #Offer { /* Updated selectors */
+        padding: 30px 20px;
+    }
+
+    #screen h1:first-of-type { /* Updated selector */
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+
+    #screen h1 { /* Updated selector */
+        font-size: 1.2em;
+        margin-top: 20px;
+    }
+
+    input {
+        padding: 12px;
+    }
+
+    #screen button { /* Updated selector */
+        padding: 12px 25px;
+        font-size: 1.1em;
+        max-width: 180px;
+    }
+
+    #Offer {
+        padding: 20px;
+    }
+
+    #Offer > div {
+        flex-direction: column; /* Stack items vertically on small screens */
+        align-items: flex-start;
+        padding: 12px;
+        gap: 5px;
+    }
+
+    #Offer > div h1 {
+        font-size: 1em;
+    }
+
+    #Offer > div button {
+        margin-top: 10px; /* Space from text */
+        width: 25px;
+        height: 25px;
+        font-size: 0.8em;
+        align-self: flex-end; /* Push button to the right */
+    }
+}
+
+@media (max-width: 400px) {
+    #screen h1:first-of-type { /* Updated selector */
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    #screen h1 { /* Updated selector */
+        font-size: 1.1em;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 1em;
+    }
+
+    #screen button { /* Updated selector */
+        padding: 10px 20px;
+        font-size: 1em;
+        max-width: 150px;
+    }
+}
+
+
+#logo {
+    display: flex;
+    position: absolute;
+    left: 2%;
+    top: 2%;
+    height: 120px;
+    width: 120px;
+}
+
+
+#logo:hover {
+    transform: scale(1.05);
+}

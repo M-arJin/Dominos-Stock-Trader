@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a href="home.html"><img src="logo.png" id="logo"></a>
+    <h1>LOGIN</h1>
+    <h1>Email</h1>
+    <input id="email">
+    <h1>Password</h1>
+    <input id="password">
+    <button id="submit">Submit</button>
+
+    <a href="register.html">Register</a>
+</body>
+</html>
+
+<script>
+submitButton = document.getElementById("submit")
+
+submitButton.addEventListener("click", function() {
+    login()
+})
+
+
+async function login() {
+    //Retrieving user information to then be sent to the server for verification
+    email = document.getElementById("email").value
+    password = document.getElementById("password").value
+
+    console.log(email, password)
+
+    //Passing the information to the server
+    let data = await fetch(`/login?info=${email}, ${password}`)
+    let request = await data.json()
+    console.log(request)
+
+
+    if (request == "SUCCESS") {
+        let link = document.createElement("a")
+        link.href = "home.html"
+        link.click()
+    } else {
+        console.log("INCORRECT INFO")
+    }
+}
+
+</script>

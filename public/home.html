@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <a href="home.html"><img src="logo.png" id="logo"></a>
+    <h1 id="UserDisplay"></h1>
+
+    <button id="CreateOffer">Create an Offer</button>
+    <button id="ViewOffers">View Current Offers</button>
+    <button id="ViewOutcomes">View Outcomes</button>
+</body>
+</html>
+
+<script>
+    user()
+
+    createOfferButton = document.getElementById("CreateOffer")
+    viewOfferButton = document.getElementById("ViewOffers")
+    viewOutcomesButton = document.getElementById("ViewOutcomes")
+
+    
+    
+    async function user() {
+        let UserDetails = await fetch(`/userdetails`)
+        let username = await UserDetails.json()
+
+
+        UserDisplay = document.getElementById("UserDisplay")
+        UserDisplay.innerHTML = "WELCOME "+ username
+    }
+
+
+    //All just allow for links to other pages
+    createOfferButton.addEventListener("click", function() {
+        createOffer()
+    })
+
+    viewOfferButton.addEventListener("click", function() {
+        viewOffers()
+    })
+
+    viewOutcomesButton.addEventListener("click", function() {
+        viewOutcomes()
+    })
+
+    function createOffer() {
+        let link = document.createElement("a")
+        link.href = "createOffer.html"
+        link.click()
+    }
+
+    function viewOffers() {
+        let link = document.createElement("a")
+        link.href = "viewOffers.html"
+        link.click()
+    }
+
+    function viewOutcomes() {
+        let link = document.createElement("a")
+        link.href = "viewOutcomes.html"
+        link.click()
+    }
+
+
+</script>

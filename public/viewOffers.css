@@ -1,0 +1,259 @@
+/* Color Palette (consistent across all pages) */
+:root {
+    --dominos-red: #C8102E; /* Dominos Red */
+    --dominos-blue: #0A2F72; /* Dominos Blue */
+    --dominos-dark-blue: #072251; /* A darker shade of blue for contrast */
+    --dominos-light-grey: #f5f5f5; /* Light grey for backgrounds */
+    --dominos-white: #ffffff;
+    --dominos-black: #333333; /* For text */
+    --dominos-grey-text: #666666; /* Lighter grey for some text */
+    --button-accept-green: #28a745; /* Green for Accept button */
+    --button-decline-red: #dc3545; /* Red for Decline button */
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif; /* Modern, readable font */
+    margin: 0;
+    padding: 0;
+    background-color: var(--dominos-light-grey);
+    color: var(--dominos-black);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Logo Styling */
+#logo {
+    position: absolute; /* Position relative to the nearest positioned ancestor (body in this case) */
+    top: 20px;
+    left: 20px;
+    width: 120px; /* Adjust size as needed */
+    height: auto;
+    transition: transform 0.2s ease;
+}
+
+#logo:hover {
+    transform: scale(1.05);
+}
+
+/* Main Heading Styles (VIEW OFFERS) */
+h1:first-of-type {
+    text-align: center;
+    color: var(--dominos-dark-blue);
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+    font-size: 2.8em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 4px solid var(--dominos-red);
+    display: inline-block;
+    animation: fadeInDown 1s ease-out;
+}
+
+/* Offers Container */
+#Offers {
+    display: grid; /* Use grid for a structured layout of offers */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Flexible columns */
+    gap: 30px; /* Space between offer cards */
+    width: 100%;
+    max-width: 1200px; /* Max width for the grid */
+    padding: 20px 0;
+    justify-content: center; /* Center grid items horizontally */
+}
+
+/* Placeholder for empty offers list */
+#Offers:empty::before {
+    content: "No offers to view at the moment.";
+    color: var(--dominos-grey-text);
+    text-align: center;
+    width: 100%;
+    grid-column: 1 / -1; /* Make it span all columns */
+    margin-top: 50px;
+    font-size: 1.5em;
+    font-style: italic;
+}
+
+/* Individual Offer Card (#offerDiv) */
+#Offers > div#offerDiv { /* Target the dynamically created div with id="offerDiv" */
+    background-color: var(--dominos-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between details and buttons */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-left: 6px solid var(--dominos-blue); /* Accent border */
+}
+
+#Offers > div#offerDiv:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Hide the ID display as it's for internal use */
+#Offers > div#offerDiv h1:first-of-type { /* Targets the h1 with innerHTML = i */
+    display: none;
+}
+
+
+/* Offer Detail Text Styles (From, Item, QTY) */
+#Offers > div#offerDiv h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 1.1em;
+    color: var(--dominos-black);
+    text-align: left;
+    font-weight: normal;
+}
+
+#OfferFrom {
+    font-size: 1.25em;
+    color: var(--dominos-dark-blue);
+    font-weight: bold;
+    margin-bottom: 8px; /* Space below sender */
+}
+
+#OfferItem {
+    font-size: 1.15em;
+    color: var(--dominos-black); /* Item name remains black */
+    font-weight: bold;
+}
+
+#OfferQTY {
+    color: var(--dominos-grey-text);
+    font-size: 1em;
+    margin-top: 5px;
+}
+
+/* Buttons Container */
+#Offers > div#offerDiv > div { /* Targets the buttonsDiv */
+    display: flex;
+    gap: 15px; /* Space between Accept and Decline buttons */
+    margin-top: 20px; /* Space above buttons */
+    justify-content: center; /* Center buttons within the card */
+}
+
+/* Accept Button Styles */
+#AcceptButton {
+    background-color: var(--button-accept-green);
+    color: var(--dominos-white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    flex: 1; /* Make buttons take equal space */
+    max-width: 150px;
+}
+
+#AcceptButton:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Decline Button Styles */
+#DeclineButton {
+    background-color: var(--button-decline-red);
+    color: var(--dominos-white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    flex: 1; /* Make buttons take equal space */
+    max-width: 150px;
+}
+
+#DeclineButton:hover {
+    background-color: #c82333; /* Darker red on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Simple fade-in animation */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    #logo {
+        width: 70px;
+        top: 15px;
+        left: 15px;
+    }
+
+    h1:first-of-type {
+        font-size: 2.2em;
+        margin-bottom: 30px;
+    }
+
+    #Offers {
+        grid-template-columns: 1fr; /* Stack offers in a single column */
+        max-width: 400px; /* Confine width for single column */
+        padding: 10px 0;
+    }
+
+    #Offers > div#offerDiv {
+        padding: 20px;
+    }
+
+    #Offers > div#offerDiv h1 {
+        font-size: 1em;
+    }
+
+    #OfferFrom {
+        font-size: 1.15em;
+    }
+
+    #Offers > div#offerDiv > div { /* buttonsDiv */
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 10px;
+    }
+
+    #AcceptButton, #DeclineButton {
+        font-size: 1em;
+        padding: 10px 20px;
+        max-width: 100%; /* Allow buttons to take full width */
+    }
+}
+
+@media (max-width: 480px) {
+    #logo {
+        width: 60px;
+        top: 10px;
+        left: 10px;
+    }
+
+    h1:first-of-type {
+        font-size: 1.8em;
+        margin-bottom: 25px;
+    }
+
+    #Offers {
+        gap: 20px;
+    }
+
+    #Offers > div#offerDiv {
+        padding: 15px;
+    }
+}

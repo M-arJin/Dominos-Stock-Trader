@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="viewOutcomes.css">
+</head>
+<body>
+    <a href="home.html"><img src="logo.png" id="logo"></a>
+    
+
+
+    <h1>OUTCOMES</h1>
+    <div>
+        <div id="Accepted"></div>
+        <div id="Declined"></div>
+
+    </div>
+</body>
+</html>
+
+<script>
+    main()
+    async function main() {
+        let userEmail = await user()
+        console.log(userEmail)
+        let accept = "Accepted"
+        let decline = "Declined"
+
+        let acceptedDiv = document.getElementById("Accepted")
+        let declinedDiv = document.getElementById("Declined")
+
+        //Accepted
+        let RequestAccepted = await fetch(`/OutcomeRequest?typeOutcome=${accept}`)
+        let acceptedResults = await RequestAccepted.json()
+        console.log(acceptedResults)
+
+        //Displays all offers the user has sent that have been accepted
+        for (let i = 0; i < acceptedResults.length; i++) {
+            console.log(acceptedResults[i])
+
+            let offerDiv = document.createElement("div")
+            let user_fromDisplay = document.createElement("h1")
+            user_fromDisplay.innerHTML = "From: "+acceptedResults[i].USER_FROM
+            let user_toDisplay = document.createElement("h1")
+            user_toDisplay.innerHTML = "To: "+ acceptedResults[i].USER_TO
+            let item_display = document.createElement("h1")
+            item_display.innerHTML = "Item: "+acceptedResults[i].ITEM
+            let quantity_display = document.createElement("h1")
+            quantity_display.innerHTML = "QTY: "+ acceptedResults[i].QUANTITY
+            let outcome_display = document.createElement("h1")
+            outcome_display.innerHTML = "Outcome: "+acceptedResults[i].OUTCOME
+
+            offerDiv.appendChild(user_fromDisplay)
+            offerDiv.appendChild(user_toDisplay)
+            offerDiv.appendChild(item_display)
+            offerDiv.appendChild(quantity_display)
+            offerDiv.appendChild(outcome_display)
+            acceptedDiv.appendChild(offerDiv)
+        }
+
+        //Declined
+        let RequestDeclined = await fetch(`/OutcomeRequest?typeOutcome=${decline}`)
+        let declinedResults = await RequestDeclined.json()
+        console.log(declinedResults)
+
+        //Displays all of the offers the user has sent that have been declined
+        for (let i = 0; i < declinedResults.length; i++) {
+            console.log(declinedResults[i])
+
+            let offerDiv = document.createElement("div")
+            let user_fromDisplay = document.createElement("h1")
+            user_fromDisplay.id = "user_fromDisplay"
+            user_fromDisplay.innerHTML = "From: "+declinedResults[i].USER_FROM
+            let user_toDisplay = document.createElement("h1")
+            user_toDisplay.id = "user_toDisplay"
+            user_toDisplay.innerHTML = "To: "+ declinedResults[i].USER_TO
+            let item_display = document.createElement("h1")
+            item_display.id = "item_display"
+            item_display.innerHTML = "Item: "+declinedResults[i].ITEM
+            let quantity_display = document.createElement("h1")
+            quantity_display.id = "quantity_display"
+            quantity_display.innerHTML = "QTY: "+ declinedResults[i].QUANTITY
+            let outcome_display = document.createElement("h1")
+            outcome_display.id = "outcome_display"
+            outcome_display.innerHTML = "Outcome: "+declinedResults[i].OUTCOME
+
+
+            offerDiv.appendChild(user_fromDisplay)
+            offerDiv.appendChild(user_toDisplay)
+            offerDiv.appendChild(item_display)
+            offerDiv.appendChild(quantity_display)
+            offerDiv.appendChild(outcome_display)
+            declinedDiv.appendChild(offerDiv)
+        }
+
+
+    }
+
+
+
+    async function user() {
+        let UserDetails = await fetch(`/userdetails`)
+        let username = await UserDetails.json()
+        
+
+        return username
+    }
+    
+
+
+</script>

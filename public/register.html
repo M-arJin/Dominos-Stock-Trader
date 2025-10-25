@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <a href="home.html"><img src="logo.png" id="logo"></a>
+    <h1>REGISTER</h1>
+    <h1>Email</h1>
+    <input id="email">
+    <h1>Password</h1>
+    <input id="password">
+    <button id="submit">Submit</button>
+
+    <a href="index.html">Login</a>
+</body>
+</html>
+
+<script>
+submitButton = document.getElementById("submit")
+
+submitButton.addEventListener("click", function() {
+    register()
+})
+
+
+async function register() {
+    //Retrieving information from the user to then send to the server
+    email = document.getElementById("email").value
+    password = document.getElementById("password").value
+
+    console.log(email, password)
+
+    //Passing information to the server
+    let data = await fetch(`/register?info=${email}, ${password}`)
+    let request = await data.json()
+    console.log(request)
+}
+
+</script>
